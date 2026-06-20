@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuel Juárez Hernández — Mechatronics Engineer</title>
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --blueprint-deep:   #0B1F33;
+    --blueprint-mid:    #163A5C;
+    --paper:            #F7F5F0;
+    --paper-dim:        #ECE8DE;
+    --tech-blue:        #2B6CB0;
+    --safety-orange:    #D2691E;
+    --graphite:         #4A4A4A;
+    --graphite-light:   #7A7A72;
+    --line:             #C9C4B5;
+    --line-on-dark:     rgba(247,245,240,0.18);
+
+    --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+    --font-body:    'Source Sans 3', 'Segoe UI', sans-serif;
+    --font-mono:    'IBM Plex Mono', 'Consolas', monospace;
+  }
+
+  @font-face{
+    font-family:'Oswald';
+    src: local('Oswald');
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--blueprint-deep);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* faint blueprint grid texture on light sections */
+  .grid-bg{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 36px 36px;
+    background-position: -1px -1px;
+    opacity:1;
+  }
+
+  /* ============ TOP RULE / HEADER STRIP ============ */
+  .doc-strip{
+    background:var(--blueprint-deep);
+    color:var(--paper);
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:10px 0;
+    border-bottom:2px solid var(--safety-orange);
+  }
+  .doc-strip .wrap{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    opacity:0.85;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    background:var(--blueprint-deep);
+    color:var(--paper);
+    overflow:hidden;
+    padding:72px 0 64px;
+  }
+  .hero::before{
+    /* faint blueprint grid on dark hero */
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line-on-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-on-dark) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none;
+  }
+  .hero .wrap{ position:relative; z-index:1; }
+
+  .hero-eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--safety-orange);
+    margin-bottom:18px;
+  }
+
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-size:clamp(40px, 6vw, 68px);
+    line-height:1.02;
+    max-width:780px;
+  }
+
+  .hero .role-line{
+    font-family:var(--font-mono);
+    font-size:15px;
+    color:var(--paper-dim);
+    margin-top:18px;
+    letter-spacing:0.02em;
+  }
+  .hero .role-line strong{ color:var(--paper); font-weight:600; }
+
+  .hero-thesis{
+    margin-top:28px;
+    max-width:620px;
+    font-size:18px;
+    color:#D8D4C8;
+    border-left:3px solid var(--safety-orange);
+    padding-left:18px;
+  }
+
+  .hero-meta{
+    margin-top:40px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--paper-dim);
+  }
+  .hero-meta a:hover{ color:var(--safety-orange); }
+  .hero-meta span.dim{ color:#5C7185; }
+
+  /* ============ SECTION SCAFFOLDING ============ */
+  section{ padding:64px 0; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:36px;
+  }
+  .section-num{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--safety-orange);
+    border:1px solid var(--safety-orange);
+    padding:3px 8px;
+    border-radius:2px;
+  }
+  .section-head h2{
+    font-family:var(--font-display);
+    text-transform:uppercase;
+    font-weight:600;
+    font-size:28px;
+    letter-spacing:0.02em;
+    color:var(--blueprint-deep);
+  }
+  .section-rule{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* ============ EXPERIENCE ============ */
+  .xp-item{
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    gap:28px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .xp-item:last-child{ border-bottom:1px solid var(--line); }
+
+  .xp-date{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--graphite-light);
+    padding-top:3px;
+  }
+  .xp-date .current-dot{
+    display:inline-block;
+    width:7px; height:7px;
+    background:var(--safety-orange);
+    border-radius:50%;
+    margin-right:6px;
+    position:relative;
+    top:-1px;
+  }
+
+  .xp-title{
+    font-family:var(--font-display);
+    font-size:19px;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    color:var(--blueprint-deep);
+    margin-bottom:2px;
+  }
+  .xp-org{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--tech-blue);
+    margin-bottom:12px;
+  }
+  .xp-item ul{ list-style:none; }
+  .xp-item li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:8px;
+    font-size:15px;
+    color:var(--graphite);
+  }
+  .xp-item li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--line);
+  }
+  .xp-item li strong{ color:var(--blueprint-deep); }
+
+  .metric-row{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px dashed var(--line);
+  }
+  .metric{
+    font-family:var(--font-mono);
+  }
+  .metric .num{
+    font-size:22px;
+    font-weight:700;
+    color:var(--tech-blue);
+    display:block;
+    line-height:1;
+  }
+  .metric .lbl{
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--graphite-light);
+  }
+
+  /* ============ PROJECTS — DATASHEET CARDS ============ */
+  .proj-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:22px;
+  }
+  @media (max-width:760px){ .proj-grid{ grid-template-columns:1fr; } }
+
+  .datasheet{
+    background:#FFFEFB;
+    border:1px solid var(--blueprint-deep);
+    position:relative;
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .datasheet:hover{
+    box-shadow: 6px 6px 0 var(--blueprint-deep);
+    transform: translate(-3px,-3px);
+  }
+  .ds-head{
+    background:var(--blueprint-deep);
+    color:var(--paper);
+    padding:10px 16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .ds-head .tag{ color:var(--safety-orange); }
+
+  .ds-body{ padding:20px 18px 18px; }
+  .ds-title{
+    font-family:var(--font-display);
+    font-size:18px;
+    text-transform:uppercase;
+    color:var(--blueprint-deep);
+    margin-bottom:10px;
+    letter-spacing:0.01em;
+    line-height:1.2;
+  }
+
+  .ds-field{
+    display:grid;
+    grid-template-columns: 86px 1fr;
+    gap:10px;
+    font-size:13px;
+    padding:6px 0;
+    border-top:1px solid var(--paper-dim);
+  }
+  .ds-field:first-of-type{ border-top:none; }
+  .ds-field .k{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--graphite-light);
+    padding-top:1px;
+  }
+  .ds-field .v{ color:var(--graphite); }
+  .ds-field .v code{
+    font-family:var(--font-mono);
+    font-size:12px;
+    background:var(--paper-dim);
+    padding:1px 5px;
+    border-radius:2px;
+    color:var(--blueprint-mid);
+  }
+
+  .ds-result{
+    margin-top:12px;
+    padding:10px 12px;
+    background:var(--paper-dim);
+    border-left:3px solid var(--safety-orange);
+    font-size:13.5px;
+    color:var(--blueprint-deep);
+  }
+  .ds-result strong{ color:var(--tech-blue); }
+
+  /* ============ SKILLS ============ */
+  .skills-table{
+    border-top:1px solid var(--line);
+  }
+  .skill-row{
+    display:grid;
+    grid-template-columns: 220px 1fr;
+    gap:24px;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .skill-row .cat{
+    font-family:var(--font-mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--safety-orange);
+    padding-top:3px;
+  }
+  .skill-row .items{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--blueprint-deep);
+    border:1px solid var(--line);
+    padding:4px 10px;
+    border-radius:2px;
+    background:#FFFEFB;
+  }
+
+  /* ============ EDUCATION / FOOTER ============ */
+  .edu-block{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:24px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .edu-block .school{
+    font-family:var(--font-display);
+    font-size:19px;
+    text-transform:uppercase;
+    color:var(--blueprint-deep);
+  }
+  .edu-block .deg{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--graphite-light);
+  }
+
+  footer{
+    background:var(--blueprint-deep);
+    color:var(--paper-dim);
+    padding:40px 0 28px;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+  }
+  footer .foot-row{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    border-top:1px solid var(--line-on-dark);
+    padding-top:18px;
+    margin-top:18px;
+  }
+  footer a:hover{ color:var(--safety-orange); }
+
+  /* responsive */
+  @media (max-width:700px){
+    .xp-item{ grid-template-columns:1fr; gap:6px; }
+    .skill-row{ grid-template-columns:1fr; gap:8px; }
+    .hero{ padding:56px 0 48px; }
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="doc-strip">
+    <div class="wrap">
+      <span>DOC: JUAREZ-HERNANDEZ-M / PORTFOLIO-REV03</span>
+      <span>MEXICO CITY, MX &nbsp;·&nbsp; OPEN TO RELOCATION — US / CANADA</span>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow">Mechatronics Engineer — Field Reliability &amp; Systems Validation</div>
+      <h1>Manuel Alonso<br>Juárez Hernández</h1>
+      <div class="role-line">Currently <strong>Control Tower / Vehicle Program Engineer</strong> @ Stellantis</div>
+      <p class="hero-thesis">
+        I close the loop between field failure data and engineering decisions — then go build
+        the physical systems myself: gear pumps, control loops, computer vision rigs, PLC lines.
+        Looking to bring that full-stack instinct to a hardware R&amp;D or vehicle systems team.
+      </p>
+      <div class="hero-meta">
+        <a href="mailto:manalo.juhe@icloud.com">manalo.juhe@icloud.com</a>
+        <a href="tel:+525545069364">+52 55 4506 9364</a>
+        <a href="https://linkedin.com/in/manujuhe" target="_blank">linkedin.com/in/manujuhe</a>
+        <a href="https://github.com/Manujuhe271" target="_blank">github.com/Manujuhe271</a>
+        <span class="dim">DOI 10.26457/mclidi.v6i2.1923</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>Experience</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-date"><span class="current-dot"></span>Nov 2025 — Present</div>
+        <div>
+          <div class="xp-title">Warranty &amp; Vehicle Program Engineer — Control Tower</div>
+          <div class="xp-org">Stellantis · Mexico City</div>
+          <ul>
+            <li>Sole Control Tower owner for the <strong>RAM 1200 2026</strong> (Mexico–China JV) — full warranty lifecycle, from field-claim ingestion to supplier feedback loop.</li>
+            <li>Architected a Palantir integration that scaled issue-detection coverage and gave the Shanghai engineering team real-time visibility into field data.</li>
+            <li>Eliminated the engine-failure recall category entirely on the new model year through earlier failure-pattern detection.</li>
+          </ul>
+          <div class="metric-row">
+            <div class="metric"><span class="num">35%</span><span class="lbl">Warranty Cost ↓ YoY</span></div>
+            <div class="metric"><span class="num">20→75%</span><span class="lbl">Issue Coverage</span></div>
+            <div class="metric"><span class="num">0</span><span class="lbl">Engine Recalls (vs ~600)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-date">May 2024 — Nov 2025</div>
+        <div>
+          <div class="xp-title">Quality Engineer Specialist — Wiring Systems</div>
+          <div class="xp-org">Stellantis · Toluca Assembly Plant</div>
+          <ul>
+            <li>Caught pre-production wiring faults during line-side audits before SOP on Jeep Compass &amp; Cherokee Hybrid — preventing line stoppages and safety recalls.</li>
+            <li>Ran root-cause analysis on harnesses, connectors, and grounding systems using electrical schematics, 3D visualization, and DTC data.</li>
+            <li>Carried equivalent warranty scope for Windsor Plant (Canada) — Chrysler Pacifica.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-date">Apr 2023 — Dec 2023</div>
+        <div>
+          <div class="xp-title">Quality Engineer Intern — Wiring, Modules &amp; Switches</div>
+          <div class="xp-org">Stellantis · Mexico City</div>
+          <ul>
+            <li>Helped stand up Mexico's first China JV warranty program (Dodge Journey 2023) — built claim-triage workflows still in use today.</li>
+            <li>Supported end-of-production analysis for Brampton Plant vehicles (Charger, Challenger, Chrysler 300).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="grid-bg" style="background-color:var(--paper-dim);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Projects &amp; Builds</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="proj-grid">
+
+        <div class="datasheet">
+          <div class="ds-head"><span>SPEC-01 / VISION SYSTEM</span><span class="tag">2023</span></div>
+          <div class="ds-body">
+            <div class="ds-title">Adaptive Traffic Control System</div>
+            <div class="ds-field"><span class="k">Role</span><span class="v">CV lead + 3D infra design (3-person team)</span></div>
+            <div class="ds-field"><span class="k">Stack</span><span class="v"><code>OpenCV</code> <code>TensorFlow</code> <code>MATLAB</code> <code>Jetson Nano</code></span></div>
+            <div class="ds-field"><span class="k">Target</span><span class="v">Real Mexico City intersection, 7,400+ daily users</span></div>
+            <div class="ds-result">Built real-time vehicle counting (HDR 1080p), an operator HMI, and validated <strong>system controllability</strong> via MATLAB state-space analysis.</div>
+          </div>
+        </div>
+
+        <div class="datasheet">
+          <div class="ds-head"><span>SPEC-02 / MECH DESIGN</span><span class="tag">2022</span></div>
+          <div class="ds-body">
+            <div class="ds-title">Positive-Displacement Gear Pump</div>
+            <div class="ds-field"><span class="k">Role</span><span class="v">Design, calc, build (5-person team)</span></div>
+            <div class="ds-field"><span class="k">Stack</span><span class="v"><code>SolidWorks</code> <code>3D Print (ABS)</code> <code>GD&amp;T</code></span></div>
+            <div class="ds-field"><span class="k">Origin</span><span class="v">Designed from scratch — gears, housing, end plates</span></div>
+            <div class="ds-result">Calculated <strong>18 L/min @ 1450 RPM</strong> from first principles, then validated theory against the assembled, 3D-printed prototype.</div>
+          </div>
+        </div>
+
+        <div class="datasheet">
+          <div class="ds-head"><span>SPEC-03 / IMAGE PROCESSING</span><span class="tag">2023</span></div>
+          <div class="ds-body">
+            <div class="ds-title">Soil Quality Classification via CV</div>
+            <div class="ds-field"><span class="k">Role</span><span class="v">Co-developer (4-person team)</span></div>
+            <div class="ds-field"><span class="k">Stack</span><span class="v"><code>Python</code> <code>OpenCV</code> <code>HSV</code></span></div>
+            <div class="ds-field"><span class="k">Method</span><span class="v">Munsell color standard, phone-camera capture</span></div>
+            <div class="ds-result">Digitized physical Munsell charts to build a calibration set; held classification accuracy across <strong>lighting variation</strong> via histogram correction.</div>
+          </div>
+        </div>
+
+        <div class="datasheet">
+          <div class="ds-head"><span>SPEC-04 / CONTROL THEORY</span><span class="tag">2022</span></div>
+          <div class="ds-body">
+            <div class="ds-title">PID Steering Correction Controller</div>
+            <div class="ds-field"><span class="k">Role</span><span class="v">Co-developer (5-person team)</span></div>
+            <div class="ds-field"><span class="k">Stack</span><span class="v"><code>Arduino</code> <code>MATLAB/Simulink</code></span></div>
+            <div class="ds-field"><span class="k">Method</span><span class="v">P/I/D gain tuning, dual photoresistor sensing</span></div>
+            <div class="ds-result">Diagnosed lighting-induced sensor drift mid-project and recovered accuracy through <strong>iterative threshold recalibration</strong>.</div>
+          </div>
+        </div>
+
+        <div class="datasheet">
+          <div class="ds-head"><span>SPEC-05 / IOT &amp; CONTROLS</span><span class="tag">2023</span></div>
+          <div class="ds-body">
+            <div class="ds-title">Smart Home Automation System</div>
+            <div class="ds-field"><span class="k">Role</span><span class="v">Co-developer, hardware + logic (5-person team)</span></div>
+            <div class="ds-field"><span class="k">Stack</span><span class="v"><code>Arduino MKR</code> <code>Arduino IoT Cloud</code></span></div>
+            <div class="ds-field"><span class="k">Scope</span><span class="v">HVAC + energy mgmt + gas/flame safety sensing</span></div>
+            <div class="ds-result">Built custom copper-coil heat exchangers and an 8-channel relay board, unified into one <strong>cloud dashboard</strong>.</div>
+          </div>
+        </div>
+
+        <div class="datasheet">
+          <div class="ds-head"><span>SPEC-06 / INDUSTRIAL PLC</span><span class="tag">2021–22</span></div>
+          <div class="ds-body">
+            <div class="ds-title">PLC Automation: Parking &amp; Bottling</div>
+            <div class="ds-field"><span class="k">Role</span><span class="v">Ladder logic + HMI design</span></div>
+            <div class="ds-field"><span class="k">Stack</span><span class="v"><code>Siemens PLC</code> <code>TIA Portal</code></span></div>
+            <div class="ds-field"><span class="k">Scope</span><span class="v">Smart parking sim + bottling line fill/convey HMI</span></div>
+            <div class="ds-result">Took validated TIA Portal logic from simulation to a <strong>physical PLC panel</strong> with real I/O.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATION STRIP ============ -->
+  <section style="padding:36px 0;">
+    <div class="wrap">
+      <div class="edu-block" style="border-top:none;">
+        <div>
+          <div class="school" style="font-size:16px;">"SunTab by SolTech" — Portable Solar Panel Battery Pack</div>
+          <div class="deg">Co-authored research paper · XXI Concurso Lasallista de Investigación, Desarrollo e Innovación · 2019</div>
+        </div>
+        <div class="deg">DOI: 10.26457/mclidi.v6i2.1923</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>Technical Skills</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="skills-table">
+        <div class="skill-row">
+          <div class="cat">Embedded &amp; Hardware</div>
+          <div class="items">
+            <span class="chip">ESP32</span><span class="chip">NVIDIA Jetson Nano</span><span class="chip">Arduino</span>
+            <span class="chip">Siemens PLC / Ladder Logic</span><span class="chip">Sensor Integration</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">Software &amp; Languages</div>
+          <div class="items">
+            <span class="chip">Python (OpenCV, pandas)</span><span class="chip">C</span><span class="chip">C#</span>
+            <span class="chip">MATLAB / Simulink</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">CAD / Simulation</div>
+          <div class="items">
+            <span class="chip">SolidWorks</span><span class="chip">Autodesk Inventor / Fusion 360</span><span class="chip">AutoCAD</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">Diagnostics &amp; Data</div>
+          <div class="items">
+            <span class="chip">DTC Analysis</span><span class="chip">Telematics</span><span class="chip">Palantir</span>
+            <span class="chip">FMEA</span><span class="chip">8D / Fishbone</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat">Automotive</div>
+          <div class="items">
+            <span class="chip">Warranty Lifecycle Mgmt</span><span class="chip">Wiring Harness Systems</span>
+            <span class="chip">Assembly Line Audits</span><span class="chip">APQP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Education</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="edu-block">
+        <div>
+          <div class="school">Universidad La Salle, Mexico City</div>
+          <div class="deg">B.Eng. in Mechatronics Engineering</div>
+        </div>
+        <div class="deg">Aug 2019 — Dec 2023</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div>END OF DOCUMENT — REV03</div>
+      <div class="foot-row">
+        <span>Mexico City, MX</span>
+        <a href="mailto:manalo.juhe@icloud.com">manalo.juhe@icloud.com</a>
+        <a href="https://linkedin.com/in/manujuhe" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Manujuhe271" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
